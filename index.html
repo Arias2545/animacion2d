@@ -1,20 +1,262 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-<title>Page Title</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de proyectos | Diseño Digital</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #10172a, #202e4a);
+            color: #26334a;
+        }
+
+        .contenedor {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .encabezado {
+            text-align: center;
+            color: white;
+            padding: 35px 20px;
+            margin-bottom: 30px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: #e8b86d;
+            color: #26334a;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin: 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .encabezado p {
+            color: #c5d0e2;
+            font-size: 16px;
+        }
+
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .titulo-tabla {
+            margin-top: 0;
+            color: #26334a;
+            font-size: 23px;
+        }
+
+        .descripcion {
+            color: #778196;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #263b5b;
+            color: white;
+            text-align: left;
+            padding: 16px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        th:first-child {
+            border-radius: 10px 0 0 0;
+        }
+
+        th:last-child {
+            border-radius: 0 10px 0 0;
+            text-align: center;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e9edf3;
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) {
+            background: #f5f7fb;
+        }
+
+        tr:hover {
+            background: #edf2fa;
+        }
+
+        td:last-child {
+            text-align: center;
+        }
+
+        .numero {
+            color: #a0aabe;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #e8b86d;
+            color: #26334a;
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: #263b5b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .pie {
+            text-align: center;
+            color: #aebbd0;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 8px;
+            }
+
+            .panel {
+                padding: 15px 10px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            td {
+                padding: 12px 7px;
+                font-size: 12px;
+            }
+
+            .boton {
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+        }
+    </style>
 </head>
-<body style="background-color:red">
 
+<body>
 
+<div class="contenedor">
 
-<h1>Esta es la pagina de presentacion</h1>
-<p>De mi proyecto final</p>
-<a href="Piedracolor.html">
-<button>Ir al juego</button>
-</a>
+    <header class="encabezado">
+        <div class="etiqueta">EXPOSICIÓN DIGITAL</div>
 
-<div>
-<img src="Lucia.jpg" alt="Lucia Caminos" width="400" height="400">
+        <h1>Galería de Proyectos</h1>
+
+        <p>Creatividad, diseño y animación en un solo lugar.</p>
+    </header>
+
+    <main class="panel">
+
+        <h2 class="titulo-tabla">Nuestros proyectos</h2>
+
+        <p class="descripcion">
+            Conoce los trabajos realizados por nuestros alumnos.
+            Selecciona un proyecto para visitar su página.
+        </p>
+
+        <table>
+
+            <tr>
+                <th>ALUMNO</th>
+                <th>PROYECTO</th>
+            </tr>
+
+            <tr>
+                <td><span class="numero">01.</span> FLORES SOTO KEVIN AARON</td>
+                <td><a class="boton" href="URL_DEL_PROYECTO_KEVIN" target="_blank">VER PROYECTO ↗</a></td>
+            </tr>
+
+            <tr>
+                <td><span class="numero">02.</span> GARCIA RIOS MABEL</td>
+                <td><a class="boton" href="URL_DEL_PROYECTO_MABEL" target="_blank">VER PROYECTO ↗</a></td>
+            </tr>
+
+            <tr>
+                <td><span class="numero">03.</span> HERNANDEZ VAZQUEZ JANET ESTEFANIA</td>
+                <td><a class="boton" href="URL_DEL_PROYECTO_JANET" target="_blank">VER PROYECTO ↗</a></td>
+            </tr>
+
+            <tr>
+                <td><span class="numero">04.</span> LIRA NUÑEZ ALESSANDRA LIZBETH</td>
+                <td><a class="boton" href="URL_DEL_PROYECTO_ALESSANDRA" target="_blank">VER PROYECTO ↗</a></td>
+            </tr>
+
+            <tr>
+                <td><span class="numero">05.</span> LOPEZ DOMINGUEZ LEONARDO</td>
+                <td><a class="boton" href="URL_DEL_PROYECTO_LEONARDO" target="_blank">VER PROYECTO ↗</a></td>
+            </tr>
+
+            <tr>
+                <td><span class="numero">06.</span> LOPEZ SALAIS JAZMIN YAMILETH</td>
+                <td><a class="boton" href="URL_DEL_PROYECTO_JAZMIN" target="_blank">VER PROYECTO ↗</a></td>
+            </tr>
+
+            <tr>
+                <td><span class="numero">07.</span> MUÑOZ JAQUEZ IVAN AARON</td>
+                <td><a class="boton" href="URL_DEL_PROYECTO_IVAN" target="_blank">VER PROYECTO ↗</a></td>
+            </tr>
+
+            <tr>
+                <td><span class="numero">08.</span> RODRIGUEZ MARTINEZ PALOMA</td>
+                <td><a class="boton" href="URL_DEL_PROYECTO_PALOMA" target="_blank">VER PROYECTO ↗</a></td>
+            </tr>
+
+            <tr>
+                <td><span class="numero">09.</span> RUIZ GARCIA DIANA CAROLINA</td>
+                <td><a class="boton" href="URL_DEL_PROYECTO_DIANA" target="_blank">VER PROYECTO ↗</a></td>
+            </tr>
+
+            <tr>
+                <td><span class="numero">10.</span> SOLIS ESPINOZA JAVIER ANTONIO</td>
+                <td><a class="boton" href="URL_DEL_PROYECTO_JAVIER" target="_blank">VER PROYECTO ↗</a></td>
+            </tr>
+
+        </table>
+
+    </main>
+
+    <footer class="pie">
+        <p>© 2026 · Galería de proyectos estudiantiles</p>
+        <p>Diseñado con creatividad por nuestros alumnos.</p>
+    </footer>
+
 </div>
+
 </body>
 </html>
