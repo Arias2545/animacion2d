@@ -1,0 +1,491 @@
+<!DOCTYPE html>  <!-- indica que es una página HTML5 -->
+<html lang="es">  <!-- abre la página; el idioma es español -->
+<head>  <!-- información de la página que no se ve (título, fuentes, estilos) -->
+<meta charset="UTF-8">  <!-- permite acentos y la ñ -->
+<meta name="viewport" content="width=device-width, initial-scale=1">  <!-- se adapta al ancho del celular -->
+<title>Funny Bunny</title>  <!-- texto de la pestaña del navegador -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">  <!-- descarga las fuentes de Google (necesita internet) -->
+
+<style>  /* aquí empieza el CSS: el diseño de la página */
+  :root {  /* variables de color para reutilizar */
+    --crema: #f9e8b4;  /* amarillo claro */
+    --tinta: #3b2250;  /* morado oscuro para las letras */
+    --rosa: #c2327c;  /* rosa fuerte para títulos y sombras */
+    --verde: #7ddc9a;  /* borde de las cartas acertadas */
+  }
+
+  * { box-sizing: border-box; }  /* el borde y el padding cuentan dentro del tamaño del elemento */
+
+  body {  /* toda la página */
+    margin: 0;  /* quita el margen que trae el navegador */
+    min-height: 100vh;  /* mide como mínimo el alto de la pantalla */
+    display: grid;  /* acomoda el contenido en cuadrícula */
+    grid-template-columns: 1fr 1fr;  /* 2 columnas iguales: texto y juego */
+    background: url("fondopaginaminijuego.png") center / 100% 100% no-repeat fixed, #2b1b4a;  /* imagen de fondo estirada a toda la ventana; el color es de respaldo */
+    color: var(--tinta);  /* color de las letras */
+    font-family: "Fredoka", sans-serif;  /* fuente del texto */
+  }
+
+  h1, h2 { margin: 0; font-family: "Pacifico", cursive; font-weight: 400; }  /* los títulos usan la fuente Pacifico */
+  h1 { font-size: 2.2rem; color: #fff; text-shadow: 0 2px 6px rgba(59, 34, 80, .6); }  /* título "Memorama": blanco con sombra para que se lea */
+
+  .texto-clase {  /* columna izquierda; queda sobre el recuadro amarillo del fondo */
+    align-self: start;  /* se pega arriba */
+    margin: 3vh 0 0 2.5vw;  /* separación arriba e izquierda (vh y vw son % de la ventana) */
+    width: 43vw;  /* ancho igual al del recuadro del fondo */
+    height: 95vh;  /* alto igual al del recuadro del fondo */
+    padding: 0 4vw;  /* espacio a los lados para que el texto no toque el borde */
+    display: flex;  /* permite centrar el texto */
+    flex-direction: column;  /* los elementos van uno debajo de otro */
+    justify-content: center;  /* centrados verticalmente */
+    font-size: clamp(1rem, 1.5vw, 1.5rem);  /* tamaño de letra que se adapta a la ventana */
+    line-height: 1.6;  /* espacio entre renglones */
+  }
+  .texto-clase h2 { margin-bottom: 6px; font-size: clamp(2.4rem, 4vw, 3.6rem); color: var(--rosa); }  /* título "Funny Bunny" grande y rosa */
+  .autora { margin: 0 0 18px; font-size: 1.3rem; font-weight: 500; }  /* nombre de la autora */
+  .texto-clase ul { margin: 0; padding-left: 1.2em; }  /* lista con la descripción */
+
+  .juego {  /* columna derecha: el minijuego */
+    align-self: start;  /* se pega arriba */
+    justify-self: end;  /* se pega a la derecha */
+    margin: 3vh 2.5vw 0 0;  /* separación arriba y derecha */
+    width: 43vw;  /* mismo ancho que la columna izquierda */
+    height: 95vh;  /* mismo alto que la columna izquierda */
+    display: flex;  /* permite apilar y centrar */
+    flex-direction: column;  /* título, botón, tablero y mensaje uno debajo del otro */
+    align-items: center;  /* centrados horizontalmente */
+    justify-content: center;  /* centrados verticalmente */
+    gap: 20px;  /* espacio entre elementos */
+  }
+
+  .barra { display: flex; align-items: center; gap: 16px; }  /* botón Revolver e intentos en una fila */
+
+  .barra span {  /* el contador de intentos, en forma de pastilla */
+    padding: 8px 18px;  /* espacio interior */
+    border-radius: 999px;  /* bordes totalmente redondos */
+    background: var(--tinta);  /* fondo morado oscuro */
+    color: var(--crema);  /* letras claras */
+    font-weight: 500;  /* grosor medio */
+  }
+
+  button.accion {  /* botones Revolver y Empezar */
+    font: inherit;  /* usan la misma fuente de la página */
+    font-size: 1.15rem;  /* tamaño de letra */
+    font-weight: 600;  /* letra gruesa */
+    color: #fff;  /* letra blanca */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .25);  /* sombra suave en la letra */
+    padding: 10px 28px;  /* espacio interior */
+    border: 3px solid #fff;  /* borde blanco */
+    border-radius: 999px;  /* forma de pastilla */
+    background: linear-gradient(#ff9fd0, #ff5fae);  /* degradado de rosa claro a rosa fuerte */
+    box-shadow: 0 5px 0 var(--rosa), 0 8px 14px rgba(0, 0, 0, .25);  /* sombra sólida abajo que da efecto de relieve */
+    cursor: pointer;  /* manita al pasar el mouse */
+    transition: transform .1s, box-shadow .1s;  /* los cambios son suaves */
+  }
+  button.accion:hover { transform: translateY(-2px); }  /* al pasar el mouse sube un poco */
+  button.accion:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--rosa); }  /* al hacer clic se hunde */
+  button.accion:disabled { opacity: .5; cursor: wait; transform: none; }  /* desactivado: semitransparente */
+
+  #intro {  /* pantalla de presentación */
+    position: fixed;  /* se queda fija en la pantalla */
+    inset: 0;  /* pegada a los 4 bordes: ocupa toda la ventana */
+    z-index: 10;  /* queda encima de todo lo demás */
+    background: url("p2depresentacion.gif") center / 100% 100% no-repeat, #2b1b4a;  /* el GIF llena toda la ventana */
+    display: flex;  /* permite acomodar el botón */
+    justify-content: center;  /* botón al centro horizontal */
+    align-items: flex-end;  /* botón abajo */
+    padding-bottom: 4vh;  /* separación del borde de abajo */
+  }
+  #intro.oculta { display: none; }  /* con esta clase la presentación desaparece */
+  #btnEmpezar { font-size: clamp(1.3rem, 2.4vw, 1.9rem); padding: .5em 1.6em; }  /* el botón Empezar es más grande */
+
+  .tablero {  /* donde van las 6 cartas */
+    display: grid;  /* cuadrícula */
+    grid-template-columns: repeat(3, 1fr);  /* 3 columnas iguales (3 x 2 = 6 cartas) */
+    gap: 14px;  /* espacio entre cartas */
+    width: min(480px, 100%);  /* ancho máximo 480px */
+  }
+
+  .carta {  /* cada carta es un botón invisible con dos caras */
+    aspect-ratio: var(--proporcion, 3 / 4);  /* proporción de la carta; el JS la cambia según la imagen base */
+    perspective: 700px;  /* da profundidad al giro 3D */
+    background: none;  /* sin fondo de botón */
+    border: 0;  /* sin borde */
+    padding: 0;  /* sin espacio interior */
+    cursor: pointer;  /* manita al pasar el mouse */
+  }
+  .interior {  /* capa que gira */
+    position: relative;  /* referencia para colocar las caras encima */
+    width: 100%;  /* ocupa todo el ancho de la carta */
+    height: 100%;  /* ocupa todo el alto de la carta */
+    transform-style: preserve-3d;  /* mantiene las dos caras en 3D */
+    transition: transform .45s;  /* el giro tarda 0.45 segundos */
+  }
+  .carta.volteada .interior { transform: rotateY(180deg); }  /* carta volteada = girada 180 grados */
+
+  .cara {  /* estilo de las dos caras */
+    position: absolute;  /* una encima de la otra */
+    inset: 0;  /* ocupan toda la carta */
+    border-radius: 12px;  /* esquinas redondeadas */
+    overflow: hidden;  /* recorta lo que se salga */
+    backface-visibility: hidden;  /* no se ve la cara que queda de espaldas */
+  }
+  .reverso { background: url("reverso carta2.png") center / 100% 100% no-repeat; }  /* parte de atrás: imagen del reverso */
+  .frente {  /* parte de adelante */
+    background: url("base de la carta color2.png") center / 100% 100% no-repeat;  /* imagen base de la carta */
+    transform: rotateY(180deg);  /* empieza girada, por eso no se ve hasta voltear */
+    display: flex;  /* para centrar el GIF */
+    align-items: center;  /* centrado vertical */
+    justify-content: center;  /* centrado horizontal */
+  }
+
+  .frente img, .frente canvas {  /* el GIF (img) y su foto fija (canvas) */
+    width: 100%;  /* ocupan todo el ancho */
+    height: 100%;  /* ocupan todo el alto */
+    object-fit: contain;  /* se ven completos sin deformarse */
+    transform: scale(.92);  /* un poquito más chicos para que no toquen el borde */
+    backface-visibility: hidden;  /* no se ven de espaldas */
+  }
+  .frente canvas { display: none; }  /* la foto fija está oculta al inicio */
+  .frente.congelada canvas { display: block; }  /* sin animación: se muestra la foto */
+  .frente.congelada img { display: none; }  /* y se esconde el GIF */
+
+  .carta.acertada .frente { box-shadow: inset 0 0 0 5px var(--verde); }  /* borde verde si la carta es parte de una pareja */
+
+  #mensaje { min-height: 1.6em; font-size: 1.3rem; font-weight: 600; color: #fff; text-shadow: 0 2px 6px rgba(59, 34, 80, .6); }  /* mensaje de victoria; min-height reserva su espacio */
+
+  @media (max-width: 800px) {  /* reglas para pantallas de celular */
+    body { grid-template-columns: 1fr; }  /* una sola columna */
+    .texto-clase, .juego { justify-self: stretch; margin: 12px; width: auto; height: auto; padding: 24px; }  /* las dos secciones ocupan todo el ancho */
+    .texto-clase { background: rgba(249, 232, 180, .92); border-radius: 28px; }  /* el texto lleva su propio recuadro crema */
+  }
+</style>
+</head>
+
+<body>  <!-- todo lo que se ve en la página -->
+
+<audio id="musicaFondo" src="cancion.mp3" loop></audio>  <!-- canción de fondo durante todo el juego -->
+
+<div id="intro">  <!-- pantalla de presentación -->
+  <button class="accion" id="btnEmpezar">Empezar</button>  <!-- botón que cierra la presentación -->
+</div>
+
+<aside class="texto-clase">  <!-- columna izquierda con la información -->
+  <h2>Funny Bunny</h2>  <!-- título -->
+  <p class="autora">Jazmín Yamileth López Salais.</p>  <!-- nombre de la autora -->
+  <ul>  <!-- lista con viñetas -->
+    <li>Juego interactivo inspirado en el clásico memorama donde se busca ganar encontrando pares de cartas.</li>  <!-- descripción -->
+  </ul>
+</aside>
+
+<main class="juego">  <!-- columna derecha con el minijuego -->
+  <h1>Memorama</h1>  <!-- título del juego -->
+  <div class="barra">  <!-- botón e intentos en una fila -->
+    <button class="accion" id="btnRevolver">Revolver</button>  <!-- botón que revuelve las cartas -->
+    <span>Intentos: <strong id="intentos">0</strong></span>  <!-- contador; el JS cambia el número -->
+  </div>
+  <div class="tablero" id="tablero"></div>  <!-- caja vacía donde el JS dibuja las 6 cartas -->
+  <div id="mensaje"></div>  <!-- caja vacía donde el JS escribe "¡Ganaste!" -->
+</main>
+
+<script>  // aquí empieza JavaScript: la lógica del juego
+const PARES = [  // lista de los 3 pares de cartas
+  { id: 1, imagen: "conejo1.gif", mal: "conejo1bad.gif" },  // id identifica el par; imagen = GIF normal; mal = GIF de error
+  { id: 2, imagen: "conejo2.gif", mal: "conejo2bad.gif" },  // par 2
+  { id: 3, imagen: "conejo3.gif", mal: "conejo3bad.gif" }  // par 3
+];
+
+const RETRASO_GIF = 250;  // ms que espera para que la carta termine de girar antes de iniciar el GIF (1000 ms = 1 s)
+const FRAMES_GIF = 6;  // cuadros que tiene cada GIF
+const MS_POR_FRAME = 100;  // lo que dura cada cuadro, en ms
+const TIEMPO_ERROR = RETRASO_GIF + FRAMES_GIF * MS_POR_FRAME + 700;  // cuánto esperar antes de tapar las cartas al equivocarse
+const TIEMPO_ACIERTO = RETRASO_GIF + FRAMES_GIF * MS_POR_FRAME + 300;  // cuánto esperar para celebrar al ganar
+
+let cartas = [];  // las 6 cartas en su orden actual
+let primera = null;  // primera carta que voltea el jugador (null = ninguna)
+let bloqueado = false;  // si es true, los clics en las cartas no hacen nada
+let intentos = 0;  // veces que se voltean dos cartas
+let aciertos = 0;  // parejas encontradas
+let temporizador = null;  // reloj que tapa las cartas al equivocarse (se guarda para poder cancelarlo)
+const fotos = {};  // guarda el primer cuadro de cada GIF
+
+const tablero = document.getElementById("tablero");  // busca en la página la caja del tablero
+const mensaje = document.getElementById("mensaje");  // busca la caja del mensaje
+const btnRevolver = document.getElementById("btnRevolver");  // busca el botón Revolver
+
+const audio = new (window.AudioContext || window.webkitAudioContext)();  // motor de sonido del navegador; los sonidos se crean con código, sin archivos
+
+function tono(frec, inicio, dur, tipo = "sine", vol = 0.2, final = null) {  // toca una nota: frecuencia, inicio, duración, tipo de onda, volumen y frecuencia final
+  const t = audio.currentTime + inicio;  // momento exacto en que debe sonar
+  const o = audio.createOscillator();  // el oscilador produce la nota
+  const g = audio.createGain();  // el gain controla el volumen
+  o.type = tipo;  // forma de la onda (cambia el timbre)
+  o.frequency.setValueAtTime(frec, t);  // frecuencia inicial (qué tan agudo suena)
+  if (final) o.frequency.exponentialRampToValueAtTime(final, t + dur);  // si hay frecuencia final, la nota sube o baja hasta ella
+  g.gain.setValueAtTime(0.0001, t);  // empieza casi en silencio
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.01);  // sube rápido al volumen indicado
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);  // y baja suave hasta el silencio
+  o.connect(g).connect(audio.destination);  // conecta oscilador, volumen y bocinas
+  o.start(t);  // empieza a sonar
+  o.stop(t + dur + 0.02);  // se detiene al terminar
+}
+
+function ruido(inicio, dur, vol = 0.15, filtro = 2000) {  // hace un "shhh" con ruido al azar
+  const t = audio.currentTime + inicio;  // momento en que debe sonar
+  const n = Math.floor(audio.sampleRate * dur);  // cuántas muestras de audio hacen falta
+  const buffer = audio.createBuffer(1, n, audio.sampleRate);  // espacio vacío de audio
+  const datos = buffer.getChannelData(0);  // lista de números del audio
+  for (let i = 0; i < n; i++) datos[i] = Math.random() * 2 - 1;  // llena de números al azar entre -1 y 1 (ruido)
+  const fuente = audio.createBufferSource();  // fuente que reproduce el ruido
+  fuente.buffer = buffer;  // le asigna el ruido
+  const f = audio.createBiquadFilter();  // filtro para que no suene tan áspero
+  f.type = "bandpass";  // deja pasar solo una franja de frecuencias
+  f.frequency.value = filtro;  // centro de esa franja
+  const g = audio.createGain();  // control de volumen
+  g.gain.setValueAtTime(vol, t);  // volumen inicial
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);  // baja hasta el silencio
+  fuente.connect(f).connect(g).connect(audio.destination);  // ruido, filtro, volumen y bocinas
+  fuente.start(t);  // empieza a sonar
+}
+
+const sonidos = {  // un sonido para cada acción del juego
+  empezar() {  // al presionar Empezar
+    tono(523, 0, .15, "triangle");  // primera nota
+    tono(659, .12, .15, "triangle");  // segunda nota, un poco más aguda
+    tono(784, .24, .35, "triangle");  // tercera nota, la más aguda
+  },
+  voltear() {  // al voltear una carta
+    tono(500, 0, .09, "sine", .25, 950);  // "pop" corto que sube de tono
+  },
+  correcto() {  // al acertar una pareja
+    tono(784, 0, .2, "triangle", .25);  // primera nota de la campanita
+    tono(1047, .12, .4, "triangle", .25);  // segunda nota, más aguda
+  },
+  error() {  // al equivocarse
+    tono(300, 0, .4, "sawtooth", .15, 110);  // sonido grave y áspero que baja
+  },
+  revolver() {  // al revolver, sigue las 3 fases de la animación
+    ruido(.45, .5, .2, 1500);  // las cartas van al centro
+    for (let i = 0; i < 12; i++) {  // 12 golpecitos mientras se sacude
+      ruido(.95 + i * .1, .04, .18, 2500 + Math.random() * 2500);  // uno cada 0.1 s, con tono distinto
+    }
+    ruido(2.15, .5, .2, 1500);  // las cartas se esparcen
+  },
+  ganar() {  // al ganar el juego
+    [523, 659, 784, 1047, 1319].forEach((f, i) => tono(f, i * .12, .4, "triangle", .25));  // cinco notas que suben, una cada 0.12 s
+    tono(1568, .65, .6, "triangle", .25);  // nota final más larga
+  }
+};
+
+function precargar() {  // carga los GIF una vez y guarda su primer cuadro
+  const archivos = PARES.flatMap(p => [p.imagen, p.mal]);  // lista con los 6 GIF: 3 normales y 3 de error
+  return Promise.all(archivos.map(archivo => new Promise(listo => {  // espera a que todos terminen de cargar
+    const im = new Image();  // imagen nueva en memoria
+    im.onload = () => {  // cuando termina de cargar:
+      const lienzo = document.createElement("canvas");  // crea un lienzo para dibujar
+      lienzo.width = im.naturalWidth;  // mismo ancho que la imagen
+      lienzo.height = im.naturalHeight;  // mismo alto que la imagen
+      lienzo.getContext("2d").drawImage(im, 0, 0);  // dibuja la imagen: de un GIF solo se copia el primer cuadro
+      fotos[archivo] = lienzo;  // guarda la foto con el nombre del archivo
+      listo();  // avisa que este archivo terminó
+    };
+    im.onerror = listo;  // si falta un archivo, el juego sigue
+    im.src = archivo;  // empieza la carga
+  })));
+}
+
+function ajustarProporcion() {  // las cartas toman la proporción de la imagen base
+  return new Promise(listo => {  // tarea que termina cuando carga la imagen
+    const im = new Image();  // imagen nueva en memoria
+    im.onload = () => {  // cuando carga:
+      document.documentElement.style.setProperty("--proporcion", im.naturalWidth + " / " + im.naturalHeight);  // guarda ancho / alto en la variable CSS
+      listo();  // avisa que terminó
+    };
+    im.onerror = listo;  // si falla, el CSS usa 3 / 4
+    im.src = "base de la carta color2.png";  // imagen que se mide
+  });
+}
+
+function ponerFoto(carta, archivo) {  // deja la carta quieta mostrando el primer cuadro del GIF
+  const frente = carta.querySelector(".frente");  // cara de adelante de la carta
+  const lienzo = frente.querySelector("canvas");  // lienzo donde va la foto
+  const foto = fotos[archivo];  // foto guardada de ese GIF
+  if (foto) {  // si existe:
+    lienzo.width = foto.width;  // mismo ancho que la foto
+    lienzo.height = foto.height;  // mismo alto que la foto
+    lienzo.getContext("2d").drawImage(foto, 0, 0);  // copia la foto al lienzo de la carta
+  }
+  frente.classList.add("congelada");  // el CSS muestra la foto y esconde el GIF
+}
+
+function crearCartas() {  // arma las 6 cartas
+  cartas = [];  // vacía la lista
+  PARES.forEach(p => cartas.push({ ...p }, { ...p }));  // cada par se agrega 2 veces: 3 x 2 = 6
+}
+
+function mezclar(lista) {  // revuelve una lista al azar (algoritmo Fisher-Yates)
+  for (let i = lista.length - 1; i > 0; i--) {  // recorre de atrás hacia adelante
+    const j = Math.floor(Math.random() * (i + 1));  // posición al azar entre 0 e i
+    [lista[i], lista[j]] = [lista[j], lista[i]];  // intercambia los dos elementos
+  }
+}
+
+function dibujar() {  // crea las cartas en la página
+  tablero.innerHTML = "";  // vacía el tablero para no duplicar
+  cartas.forEach(datos => {  // por cada carta de la lista:
+    const carta = document.createElement("button");  // crea un botón
+    carta.className = "carta";  // le pone la clase del CSS
+    carta._datos = datos;  // guarda sus datos dentro del botón (se usan al ganar)
+    carta.innerHTML = `
+      <div class="interior">
+        <div class="cara reverso"></div>
+        <div class="cara frente"><img alt=""><canvas></canvas></div>
+      </div>`;  // dentro lleva la capa que gira con sus dos caras: reverso y frente (GIF y foto fija)
+    ponerFoto(carta, datos.imagen);  // nace mostrando el primer cuadro de su GIF
+    carta.addEventListener("click", () => voltear(carta, datos));  // al hacer clic se voltea
+    tablero.appendChild(carta);  // la agrega al tablero
+  });
+}
+
+function voltear(carta, datos) {  // se ejecuta cada vez que se hace clic en una carta
+  if (bloqueado || carta.classList.contains("volteada")) return;  // si el juego está bloqueado o la carta ya está volteada, no hace nada
+  carta.classList.add("volteada");  // el CSS la gira y se ve el frente
+  sonidos.voltear();  // suena el "pop"
+
+  if (!primera) {  // si todavía no hay primera carta, esta es la primera
+    primera = { carta, datos };  // la guarda
+    reproducirUnaVez(carta, datos.imagen);  // reproduce su GIF normal
+    return;  // y espera la segunda
+  }
+
+  intentos++;  // ya son dos cartas: suma un intento
+  document.getElementById("intentos").textContent = intentos;  // actualiza el número en pantalla
+
+  if (primera.datos.id === datos.id) {  // si los id son iguales, son pareja
+    setTimeout(sonidos.correcto, RETRASO_GIF + 50);  // suena la campanita cuando empieza la animación
+    reproducirUnaVez(primera.carta, datos.imagen);  // la primera carta hace su GIF de correcto
+    reproducirUnaVez(carta, datos.imagen);  // la segunda también, al mismo tiempo
+    primera.carta.classList.add("acertada");  // borde verde en la primera
+    carta.classList.add("acertada");  // borde verde en la segunda
+    primera = null;  // limpia la primera carta para la siguiente jugada
+    aciertos++;  // suma una pareja encontrada
+    if (aciertos === PARES.length) {  // si ya están las 3 parejas, ganó
+      mensaje.textContent = "¡Ganaste en " + intentos + " intentos!";  // escribe el mensaje de victoria
+      temporizador = setTimeout(celebrar, TIEMPO_ACIERTO);  // cuando termina la animación de la última pareja, celebran todas
+    }
+  } else {  // si los id son distintos, se equivocó
+    bloqueado = true;  // bloquea los clics mientras se ve el error
+    const anterior = primera.carta;  // guarda la primera carta en una variable
+    setTimeout(sonidos.error, RETRASO_GIF + 50);  // suena el error cuando empieza la animación
+    reproducirUnaVez(anterior, primera.datos.mal);  // la primera hace su GIF de error
+    reproducirUnaVez(carta, datos.mal);  // la segunda también
+    primera = null;  // limpia la primera carta
+    temporizador = setTimeout(() => {  // después de TIEMPO_ERROR ms:
+      anterior.classList.remove("volteada");  // tapa la primera carta
+      carta.classList.remove("volteada");  // tapa la segunda
+      bloqueado = false;  // desbloquea los clics
+    }, TIEMPO_ERROR);  // tiempo de espera
+  }
+}
+
+function celebrar() {  // al ganar, todas las cartas hacen su animación
+  sonidos.ganar();  // suena la fanfarria
+  document.querySelectorAll(".carta").forEach(c => reproducirUnaVez(c, c._datos.imagen));  // busca todas las cartas y reproduce su GIF normal
+}
+
+function reproducirUnaVez(carta, archivo) {  // reproduce un GIF una sola vez y deja la carta quieta
+  const frente = carta.querySelector(".frente");  // cara de adelante
+  const img = frente.querySelector("img");  // imagen donde se reproduce el GIF
+
+  const turno = carta._turno = (carta._turno || 0) + 1;  // número de esta animación: evita que una vieja se cruce con una nueva
+  ponerFoto(carta, archivo);  // al instante muestra el primer cuadro, sin huecos vacíos
+
+  setTimeout(() => {  // espera a que la carta termine de girar
+    if (carta._turno !== turno) return;  // si ya hay una animación más nueva, se cancela esta
+    img.onload = () => {  // cuando el GIF termina de cargar:
+      if (carta._turno !== turno) return;  // de nuevo, se cancela si hay una más nueva
+      frente.classList.remove("congelada");  // se ve el GIF en movimiento
+      setTimeout(() => {  // cuando pasa lo que dura el GIF:
+        if (carta._turno !== turno) return;  // se cancela si hay una más nueva
+        ponerFoto(carta, archivo);  // termina y se queda en el primer cuadro
+      }, FRAMES_GIF * MS_POR_FRAME);  // duración del GIF: 6 cuadros x 100 ms
+    };
+    img.src = archivo + "?v=" + Date.now();  // el "?v=" con la hora obliga a recargar el GIF para que empiece desde el principio
+  }, RETRASO_GIF);  // espera inicial
+}
+
+function revolver() {  // las cartas van al centro, se sacuden, se mezclan y se esparcen
+  sonidos.revolver();  // suena el efecto de barajar
+  clearTimeout(temporizador);  // cancela el reloj pendiente para que no desbloquee a mitad de la animación
+  btnRevolver.disabled = true;  // desactiva el botón durante la animación
+  bloqueado = true;  // bloquea los clics en las cartas
+  primera = null;  // reinicia la carta seleccionada
+  intentos = 0;  // reinicia los intentos
+  aciertos = 0;  // reinicia los aciertos
+  document.getElementById("intentos").textContent = 0;  // muestra 0 intentos
+  mensaje.textContent = "";  // borra el mensaje de victoria
+  document.querySelectorAll(".carta").forEach(c => c.classList.remove("volteada", "acertada"));  // tapa todas las cartas y quita el borde verde
+
+  setTimeout(() => {  // espera 450 ms a que las cartas se tapen
+    const t = tablero.getBoundingClientRect();  // posición y tamaño del tablero
+    const centroX = t.left + t.width / 2;  // centro horizontal del tablero
+    const centroY = t.top + t.height / 2;  // centro vertical del tablero
+
+    const haciaCentro = carta => {  // calcula cuánto debe moverse una carta para llegar al centro
+      const r = carta.getBoundingClientRect();  // posición y tamaño de la carta
+      return { dx: centroX - (r.left + r.width / 2), dy: centroY - (r.top + r.height / 2) };  // distancia horizontal (dx) y vertical (dy)
+    };
+
+    const ida = [...document.querySelectorAll(".carta")].map(carta => {  // fase 1: una animación por carta
+      const { dx, dy } = haciaCentro(carta);  // distancia que recorre esta carta
+      return carta.animate([  // animate crea una animación con cuadros clave
+        { transform: "translate(0, 0) rotate(0deg)" },  // inicio: en su lugar, sin girar
+        { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random() * 40 - 20}deg)` }  // final: en el centro, girada al azar entre -20 y 20 grados
+      ], { duration: 500, easing: "ease-in-out", fill: "forwards" }).finished;  // dura 500 ms, suave, y se queda en el final; finished avisa cuándo termina
+    });
+
+    Promise.all(ida).then(() => {  // cuando todas llegaron al centro:
+      tablero.animate([  // fase 2: sacude todo el tablero
+        { transform: "rotate(0deg)" },  // derecho
+        { transform: "rotate(-4deg)" },  // inclinado a la izquierda
+        { transform: "rotate(4deg)" },  // inclinado a la derecha
+        { transform: "rotate(-4deg)" },  // otra vez a la izquierda
+        { transform: "rotate(0deg)" }  // derecho
+      ], { duration: 600, iterations: 2 }).finished.then(() => {  // dura 600 ms y se repite 2 veces; al terminar:
+        mezclar(cartas);  // fase 3: mezcla el orden real de las cartas
+        dibujar();  // las dibuja otra vez en el nuevo orden
+        const vuelta = [...document.querySelectorAll(".carta")].map(carta => {  // una animación por carta nueva
+          const { dx, dy } = haciaCentro(carta);  // distancia hasta el centro
+          return carta.animate([  // se esparcen desde el centro
+            { transform: `translate(${dx}px, ${dy}px) rotate(15deg)` },  // inicio: en el centro, un poco girada
+            { transform: "translate(0, 0) rotate(0deg)" }  // final: en su lugar
+          ], { duration: 500, easing: "ease-out" }).finished;  // dura 500 ms y frena suave
+        });
+        Promise.all(vuelta).then(() => {  // cuando todas llegaron a su lugar:
+          bloqueado = false;  // se pueden voltear cartas otra vez
+          btnRevolver.disabled = false;  // se reactiva el botón
+        });
+      });
+    });
+  }, 450);  // tiempo de espera inicial
+}
+
+btnRevolver.addEventListener("click", revolver);  // al hacer clic en Revolver, se ejecuta revolver
+
+document.getElementById("btnEmpezar").addEventListener("click", () => {  // al hacer clic en Empezar:
+  audio.resume();  // activa los sonidos del juego
+  const musica = document.getElementById("musicaFondo");
+  musica.volume = 0.35;  // volumen de la canción de fondo
+  musica.play();  // empieza la música y sigue sonando durante el juego
+  sonidos.empezar();  // suena el arpegio de inicio
+  document.getElementById("intro").classList.add("oculta");  // esconde la presentación
+});
+
+Promise.all([ajustarProporcion(), precargar()]).then(() => {  // primero mide la carta y carga los GIF; al terminar ambos:
+  crearCartas();  // crea las 6 cartas
+  mezclar(cartas);  // las revuelve
+  dibujar();  // las dibuja en pantalla
+});
+</script>
+</body>
+</html>

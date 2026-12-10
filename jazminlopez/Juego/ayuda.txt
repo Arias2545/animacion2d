@@ -1,0 +1,154 @@
+- **Código** -> las instrucciones que se le escriben a la computadora para que haga algo.
+- **Navegador** -> el programa donde abres la página (Chrome, Edge, Safari).
+- **Comentario** -> texto dentro del código que la computadora ignora; está para que las personas entiendan qué hace cada línea.
+- **GIF** -> una imagen con movimiento, hecha de varios dibujos que se muestran uno tras otro.
+- **Frame (cuadro)** -> cada uno de los dibujos que forman un GIF.
+- **Milisegundo (ms)** -> una milésima de segundo; 1000 ms es 1 segundo.
+- **Pixel (px)** -> un puntito de la pantalla; se usa para medir tamaños.
+
+## HTML (lo que hay en la página)
+
+- **HTML** -> el lenguaje que dice qué elementos tiene la página: títulos, botones, imágenes.
+- **Etiqueta** -> una palabra entre `< >` que le dice al navegador qué es algo.
+- **head** -> la parte de la página que no se ve; guarda el título, las fuentes y el diseño.
+- **body** -> todo lo que sí se ve en la página.
+- **title** -> el texto que aparece en la pestaña del navegador.
+- **meta** -> información extra de la página, como el idioma o que se adapte al celular.
+- **link** -> conecta la página con algo externo, aquí las fuentes de Google.
+- **div** -> una caja que sirve para agrupar cosas.
+- **h1 y h2** -> títulos; h1 es el principal y h2 uno más pequeño.
+- **p** -> un párrafo de texto.
+- **ul y li** -> una lista con viñetas; ul es la lista y li es cada elemento.
+- **span** -> un pedazo de texto dentro de una línea.
+- **strong** -> texto en negritas.
+- **button** -> un botón.
+- **img** -> una imagen.
+- **canvas** -> un lienzo para dibujar con código.
+- **aside** -> una zona lateral de la página, como la columna del texto.
+- **main** -> la parte principal de la página, como la columna del juego.
+- **script** -> donde se escribe el JavaScript.
+- **style** -> donde se escribe el CSS.
+- **id** -> el nombre único de un elemento, para poder encontrarlo.
+- **class (clase)** -> una etiqueta que se puede poner a varios elementos para darles el mismo diseño.
+
+## CSS (cómo se ve)
+
+- **CSS** -> el lenguaje que decide el diseño: colores, tamaños y posiciones.
+- **Variable CSS (`--color`)** -> un nombre que guarda un valor, como un color, para reutilizarlo.
+- **:root** -> la raíz de la página; aquí se guardan las variables.
+- **var()** -> sirve para usar una variable guardada.
+- **box-sizing** -> hace que el borde y el padding cuenten dentro del tamaño del elemento.
+- **margin** -> el espacio por fuera de un elemento, entre él y los demás.
+- **padding** -> el espacio por dentro de un elemento, entre su borde y su contenido.
+- **border** -> el borde (la línea) alrededor de un elemento.
+- **border-radius** -> redondea las esquinas.
+- **width** -> el ancho.
+- **height** -> el alto.
+- **min-height** -> el alto mínimo.
+- **gap** -> el espacio entre los elementos de una cuadrícula o fila.
+- **display: grid** -> acomoda los elementos en filas y columnas.
+- **grid-template-columns** -> dice cuántas columnas hay y de qué tamaño.
+- **fr** -> una fracción del espacio disponible; `1fr 1fr` son dos columnas iguales.
+- **display: flex (flexbox)** -> acomoda elementos en una fila o columna y facilita centrarlos.
+- **flex-direction** -> dice si los elementos van en fila o en columna.
+- **align-items** -> alinea los elementos en el sentido contrario a la dirección.
+- **justify-content** -> alinea los elementos a lo largo de la dirección.
+- **align-self y justify-self** -> alinean un solo elemento, sin afectar a los demás.
+- **background** -> el fondo: color, imagen o degradado.
+- **linear-gradient** -> un degradado: un color que cambia poco a poco hacia otro.
+- **no-repeat** -> la imagen de fondo no se repite.
+- **fixed** -> el fondo se queda quieto aunque se haga scroll.
+- **color** -> el color de las letras.
+- **font-family** -> el tipo de letra.
+- **font-size** -> el tamaño de la letra.
+- **font-weight** -> qué tan gruesa es la letra.
+- **line-height** -> el espacio entre renglones.
+- **text-shadow** -> una sombra detrás de las letras.
+- **box-shadow** -> una sombra alrededor o debajo de una caja.
+- **inset** -> pegar un elemento a los 4 bordes; o, en una sombra, dibujarla por dentro.
+- **opacity** -> qué tan transparente se ve algo.
+- **cursor** -> la forma del cursor del mouse al pasar encima (manita, espera).
+- **position** -> cómo se coloca un elemento; `fixed` lo deja fijo en la pantalla y `absolute` lo pone encima de otro.
+- **z-index** -> qué elemento queda encima de otro; un número más alto queda arriba.
+- **overflow: hidden** -> recorta lo que se sale de la caja.
+- **object-fit: contain** -> hace que una imagen se vea completa sin deformarse.
+- **aspect-ratio** -> la proporción entre el ancho y el alto.
+- **transition** -> hace que un cambio ocurra poco a poco y no de golpe.
+- **transform** -> mueve, gira o cambia de tamaño un elemento.
+- **translate** -> mueve un elemento de lugar.
+- **rotate y rotateY** -> giran un elemento; rotateY lo gira como una puerta.
+- **scale** -> agranda o achica un elemento.
+- **perspective** -> da profundidad para que el giro se vea en 3D.
+- **transform-style: preserve-3d** -> mantiene las dos caras de la carta en 3D al girar.
+- **backface-visibility** -> oculta la cara de un elemento cuando queda de espaldas.
+- **:hover** -> lo que pasa cuando el mouse está encima.
+- **:active** -> lo que pasa mientras se hace clic.
+- **:disabled** -> cómo se ve un botón desactivado.
+- **@media** -> reglas que solo se usan en ciertas pantallas, como las de celular.
+- **clamp()** -> un tamaño que se adapta, pero con un mínimo y un máximo.
+- **min()** -> toma el valor más pequeño entre dos opciones.
+- **rem** -> medida de tamaño relativa al tamaño normal de la letra.
+- **vw y vh** -> el 1% del ancho y del alto de la ventana.
+- **rgba()** -> un color con transparencia.
+
+## JavaScript (lo que hace funcionar el juego)
+
+- **JavaScript** -> el lenguaje que hace que la página tenga acciones y lógica.
+- **Variable** -> una cajita con nombre donde se guarda un dato.
+- **const** -> una variable que no se vuelve a cambiar.
+- **let** -> una variable que sí puede cambiar.
+- **Lista (array)** -> un conjunto de elementos ordenados.
+- **Objeto** -> un grupo de datos con nombre, como una ficha.
+- **null** -> significa "todavía no hay nada".
+- **true y false** -> verdadero y falso; sirven para responder "sí" o "no".
+- **Función (function)** -> un bloque de instrucciones con nombre que se puede usar cuando se necesite.
+- **Parámetro** -> un dato que se le da a una función para que trabaje con él.
+- **return** -> termina una función, o devuelve un resultado.
+- **if / else** -> una decisión: si pasa esto, haz aquello; si no, haz otra cosa.
+- **for** -> repite algo cierto número de veces.
+- **forEach** -> hace lo mismo con cada elemento de una lista.
+- **map** -> crea una lista nueva a partir de otra, aplicando algo a cada elemento.
+- **flatMap** -> como map, pero junta todo en una sola lista.
+- **Operador de comparación (`===`)** -> pregunta si dos cosas son iguales.
+- **++** -> suma 1 a una variable.
+- **Evento** -> algo que hace la persona, como un clic.
+- **addEventListener** -> "escucha" un evento y ejecuta algo cuando ocurre.
+- **click** -> el evento de hacer clic.
+- **setTimeout** -> ejecuta algo después de un tiempo.
+- **clearTimeout** -> cancela un setTimeout pendiente.
+- **Promise (promesa)** -> una tarea que tarda en terminar y avisa cuando acaba.
+- **Promise.all** -> espera a que terminen varias tareas a la vez.
+- **onload** -> lo que se hace cuando algo termina de cargar.
+- **onerror** -> lo que se hace si algo falla al cargar.
+- **Math.random** -> da un número al azar entre 0 y 1.
+- **Math.floor** -> quita los decimales de un número.
+- **Algoritmo** -> una serie de pasos para resolver un problema.
+- **Fisher-Yates** -> el algoritmo que usamos para mezclar las cartas al azar.
+- **document** -> representa toda la página desde JavaScript.
+- **getElementById** -> busca un elemento por su id.
+- **querySelector** -> busca un elemento dentro de otro.
+- **querySelectorAll** -> busca todos los elementos que coincidan.
+- **createElement** -> crea un elemento nuevo.
+- **appendChild** -> mete un elemento dentro de otro.
+- **innerHTML** -> el contenido en HTML de un elemento.
+- **textContent** -> el texto de un elemento.
+- **classList (add / remove / contains)** -> agrega, quita o revisa las clases de un elemento.
+- **getBoundingClientRect** -> da la posición y el tamaño de un elemento en la pantalla.
+- **animate** -> crea una animación con código.
+- **Date.now** -> la hora actual en milisegundos.
+- **Image** -> una imagen que se carga en memoria sin mostrarse.
+- **Precargar** -> cargar las imágenes antes de necesitarlas para que no haya esperas.
+- **Canvas (lienzo)** -> un espacio para dibujar con código; aquí guarda el primer cuadro de cada GIF.
+- **drawImage** -> dibuja una imagen en un canvas.
+- **setProperty** -> cambia el valor de una variable CSS desde JavaScript.
+
+## Sonidos
+
+- **AudioContext** -> el motor que crea sonidos con código en el navegador.
+- **Oscilador** -> la parte que produce una nota.
+- **Frecuencia** -> qué tan agudo o grave suena un sonido; más alta es más aguda.
+- **Gain (volumen)** -> qué tan fuerte suena.
+- **Tipo de onda (sine, triangle, sawtooth)** -> la forma del sonido; cambia su timbre, suave o áspero.
+- **Ruido** -> un sonido al azar, parecido a un "shhh".
+- **Filtro (bandpass)** -> deja pasar solo una franja de sonidos para que no suene tan áspero.
+- **Buffer** -> un espacio donde se guarda el audio.
